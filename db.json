@@ -24,12 +24,6 @@
       "id": "9cf0",
       "title": "Steve Jobs - 'Stay hungry, stay foolish.'",
       "description": "Jobs encouraged continuous curiosity and the courage to take unconventional risks. 'Stay hungry' means never settling for mediocrity, while 'stay foolish' is a call to remain open to new ideas, unafraid to make mistakes in pursuit of meaningful goals."
-    },
-    {
-      "title": "Hello",
-      "description": "adfasdf",
-      "id": "9Uosb1Hl2Gw"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

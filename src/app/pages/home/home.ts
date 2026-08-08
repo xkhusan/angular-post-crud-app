@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { RouterModule, RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-home',
@@ -11,7 +11,8 @@ import { RouterModule } from '@angular/router';
 			<button [routerLink]="['']" class="btn primary-btn">Home</button>
 			<button [routerLink]="['post']" class="btn secondary-btn">Posts</button>
 		</div>
-	</div>`,
+	</div>
+	`,
 	styles: ``
 })
 export class Home { }

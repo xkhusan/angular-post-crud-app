@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { PostService } from '../../services/post';
 import { Post } from '../../models/post';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -24,7 +24,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 export class PostItem implements OnInit {
 	post: Post | null = null;
 
-	constructor(private postService: PostService, private route: ActivatedRoute) { }
+	constructor(private postService: PostService, private route: ActivatedRoute, private cdr: ChangeDetectorRef) { }
 
 	ngOnInit(): void {
 		const id = this.route.snapshot.params['id'];
@@ -35,6 +35,7 @@ export class PostItem implements OnInit {
 		this.postService.getPostById(id).subscribe({
 			next: (post) => {
 				this.post = post;
+				this.cdr.markForCheck();
 			},
 			error: (error) => {
 				console.log("Error while fetching Post", error)

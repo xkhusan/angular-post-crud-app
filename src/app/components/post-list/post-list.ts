@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { PostService } from '../../services/post';
 import { Subscribable } from 'rxjs';
@@ -42,10 +42,9 @@ import { Post } from '../../models/post';
 	styles: ``
 })
 export class PostList implements OnInit {
-
 	posts: Post[] = [];
 
-	constructor(private postService: PostService) { }
+	constructor(private postService: PostService, private cdr: ChangeDetectorRef) { }
 
 	ngOnInit(): void {
 		this.getAllPosts();
@@ -55,6 +54,7 @@ export class PostList implements OnInit {
 		this.postService.getAllPosts().subscribe({
 			next: (posts) => {
 				this.posts = posts;
+				this.cdr.markForCheck();
 			},
 			error: (error) => {
 				console.log("Error while fetching Posts", error);
@@ -74,5 +74,4 @@ export class PostList implements OnInit {
 			})
 		}
 	}
-
 }
